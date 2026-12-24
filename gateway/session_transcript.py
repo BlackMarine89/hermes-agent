@@ -752,7 +752,7 @@ class SessionTranscriptMixin(SessionStoreHost):
             self._clear_dirty_transcript(session_id)
             # The removed turn may hold the result an "unchanged" stub points at.
             from agent.conversation_compression import _reset_read_dedup_caches
-            _reset_read_dedup_caches(session_id, session_id=session_id)
+            _reset_read_dedup_caches(session_id, session_id=session_id, rewind=True)
             from agent.checkpoints.undo_hint import undo_span_start
             return {"rewound_count": outcome.rewound_count, "turns_undone": outcome.turns_undone,
                     "target_text": outcome.live_text,
